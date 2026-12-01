@@ -1,5 +1,4 @@
-
-const { initializeApp, cert, getApps } = require('firebase-admin/app');
+﻿const { initializeApp, cert, getApps } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
 
 const encodedKey = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
@@ -22,9 +21,7 @@ if (encodedKey) {
     throw new Error('Firebase service account Base64 is invalid.');
   }
 } else if (process.env.RENDER) {
-  throw new Error(
-    'FIREBASE_SERVICE_ACCOUNT_BASE64 is missing from Render.'
-  );
+  throw new Error('FIREBASE_SERVICE_ACCOUNT_BASE64 is missing from Render.');
 } else {
   serviceAccount = require('./serviceAccountKey.json');
 }
