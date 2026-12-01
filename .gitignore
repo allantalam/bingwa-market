@@ -62,3 +62,20 @@ ios/Pods/
 
 # Nested backup clone
 /bingwa-market/
+node_modules/
+.env
+serviceAccountKey.json
+*.log
+
+**/serviceAccountKey*.json
+# Firebase and Node development files
+functions/lib/
+**/node_modules/
+**/.env
+**/.env.*
+**/serviceAccountKey*.json
+
+# Local development files
+.agents/
+skills-lock.json
+*.bak

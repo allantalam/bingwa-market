@@ -13,9 +13,13 @@ class OfferDetailsWidget extends StatefulWidget {
   static String selectedDetail = '500MB Data';
   static String selectedPrice = '20';
   static String selectedValidity = '1 Hour';
-  static String selectedSeller = 'Verified Bingwa';
+   static String selectedSeller = 'Verified Bingwa';
   static String selectedLastVerified = 'Recently verified';
 
+
+  // IDs required for secure checkout and M-Pesa payments
+  static String selectedOfferId = '';
+  static String selectedSellerId = '';
   const OfferDetailsWidget({super.key});
 
   static String routeName = 'OfferDetails';

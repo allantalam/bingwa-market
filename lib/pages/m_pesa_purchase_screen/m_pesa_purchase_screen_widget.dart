@@ -26,11 +26,15 @@ class _MPesaPurchaseScreenWidgetState
   String? _phoneError;
 
   // Selected offer information
+   // Selected offer information
   String get offerTitle => OfferDetailsWidget.selectedTitle;
   String get offerDetail => OfferDetailsWidget.selectedDetail;
   String get offerValidity => OfferDetailsWidget.selectedValidity;
   String get offerPrice => OfferDetailsWidget.selectedPrice;
 
+  // Firestore references for secure payment processing
+  String get offerId => OfferDetailsWidget.selectedOfferId;
+  String get sellerId => OfferDetailsWidget.selectedSellerId;
   // Convert price into a number
   double get price {
     return double.tryParse(
@@ -74,6 +78,17 @@ class _MPesaPurchaseScreenWidgetState
     FocusScope.of(context).unfocus();
 
     if (!_validatePhone()) return;
+
+    if (offerId.isEmpty || sellerId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Offer information is missing. Please select the offer again.',
+          ),
+        ),
+      );
+      return;
+    }
 
     final phone = _normalizePhone(_phoneController.text.trim());
 

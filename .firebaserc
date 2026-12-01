@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "sokoni": "bingwa-market",
+    "default": "bingwa-market"
+  },
+  "targets": {},
+  "etags": {}
+}

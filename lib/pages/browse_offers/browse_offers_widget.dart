@@ -563,6 +563,11 @@ class _BrowseOffersWidgetState extends State<BrowseOffersWidget> {
         OfferDetailsWidget.selectedLastVerified =
             (data['lastVerified'] ?? 'Recently verified').toString();
 
+        // Preserve Firestore references for checkout
+        OfferDetailsWidget.selectedOfferId = document.id;
+        OfferDetailsWidget.selectedSellerId =
+            (data['sellerId'] ?? '').toString();
+
         context.goNamed(OfferDetailsWidget.routeName);
       },
       child: OfferRowWidget(
