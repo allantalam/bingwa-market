@@ -23,7 +23,7 @@ if (encodedKey) {
   }
 } else if (process.env.RENDER) {
   throw new Error(
-    'FIREBASE_SERVICE_ACCOUNT_BASE64 is missing from the Render runtime environment.'
+    'FIREBASE_SERVICE_ACCOUNT_BASE64 is missing from Render.'
   );
 } else {
   serviceAccount = require('./serviceAccountKey.json');
