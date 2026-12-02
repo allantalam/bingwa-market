@@ -1,4 +1,4 @@
-
+﻿
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -568,7 +568,7 @@ class _BrowseOffersWidgetState extends State<BrowseOffersWidget> {
         OfferDetailsWidget.selectedSellerId =
             (data['sellerId'] ?? '').toString();
 
-        context.goNamed(OfferDetailsWidget.routeName);
+        context.pushNamed(OfferDetailsWidget.routeName);
       },
       child: OfferRowWidget(
         detail: detail,
@@ -766,7 +766,7 @@ class _BrowseOffersWidgetState extends State<BrowseOffersWidget> {
                           size: 24,
                         ),
                         onPressed: () {
-                          context.goNamed(SavedOffersWidget.routeName);
+                          context.pushNamed(SavedOffersWidget.routeName);
                         },
                       ),
                     ],
@@ -877,7 +877,7 @@ class _BrowseOffersWidgetState extends State<BrowseOffersWidget> {
                 padding: const EdgeInsets.all(24),
                 child: InkWell(
                   onTap: () {
-                    context.goNamed(
+                    context.pushNamed(
                       BecomeABingwaWidget.routeName,
                     );
                   },
@@ -910,3 +910,6 @@ class _BrowseOffersWidgetState extends State<BrowseOffersWidget> {
     );
   }
 }
+
+
+

@@ -1,4 +1,4 @@
-
+﻿
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -67,7 +67,7 @@ class _OfferDetailsWidgetState extends State<OfferDetailsWidget> {
                     size: 24,
                   ),
                   onPressed: () {
-                    context.goNamed(BrowseOffersWidget.routeName);
+                    context.pop();
                   },
                 ),
                 Text(
@@ -285,9 +285,9 @@ class _OfferDetailsWidgetState extends State<OfferDetailsWidget> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '• Confirm the offer details before payment.\n'
-                          '• Fulfilment is subject to seller confirmation.\n'
-                          '• Keep your payment confirmation for reference.',
+                          'â€¢ Confirm the offer details before payment.\n'
+                          'â€¢ Fulfilment is subject to seller confirmation.\n'
+                          'â€¢ Keep your payment confirmation for reference.',
                           style: TextStyle(
                             color: theme.secondaryText,
                             fontSize: 13,
@@ -304,7 +304,7 @@ class _OfferDetailsWidgetState extends State<OfferDetailsWidget> {
                   Center(
                     child: TextButton.icon(
                       onPressed: () {
-                        context.goNamed(ReportOfferWidget.routeName);
+                        context.pushNamed(ReportOfferWidget.routeName);
                       },
                       icon: Icon(
                         Icons.flag_rounded,
@@ -334,7 +334,7 @@ class _OfferDetailsWidgetState extends State<OfferDetailsWidget> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  context.goNamed(
+                  context.pushNamed(
                     MPesaPurchaseScreenWidget.routeName,
                   );
                 },
@@ -396,3 +396,6 @@ class _OfferDetailsWidgetState extends State<OfferDetailsWidget> {
     );
   }
 }
+
+
+

@@ -28,7 +28,7 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
     super.initState();
     _model = createModel(context, () => SplashScreenModel());
 
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 1), () {
       if (mounted) {
         context.goNamed(BrowseOffersWidget.routeName);
       }
@@ -50,22 +50,11 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: const Color(0xFF004D32),
+        backgroundColor: Colors.white,
         body: Stack(
           alignment: AlignmentDirectional.center,
           children: [
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Color(0xFF004D32),
-                    Color(0xFF007A4D),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
-            ),
+
             Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -79,7 +68,7 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
                   Text(
                     "Kenya's Bundle Marketplace",
                     style: GoogleFonts.inter(
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: const Color(0xFF004D32),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
@@ -100,14 +89,14 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
                       lineWidth: 3,
                       animation: true,
                       animateFromLastPercent: true,
-                      progressColor: Colors.white,
-                      backgroundColor: Colors.white24,
+                      progressColor: const Color(0xFF004D32),
+                      backgroundColor: const Color(0xFFE0E0E0),
                     ),
                     const SizedBox(height: 16),
                     Text(
                       'Loading best offers...',
                       style: GoogleFonts.spaceGrotesk(
-                        color: Colors.white70,
+                        color: Colors.black54,
                         fontSize: 12,
                       ),
                     ),
@@ -121,3 +110,7 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
     );
   }
 }
+
+
+
+

@@ -1,4 +1,4 @@
-
+﻿import 'package:http/http.dart' as http;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
@@ -24,6 +24,7 @@ class _MPesaPurchaseScreenWidgetState
       TextEditingController();
 
   String? _phoneError;
+  bool _isSubmitting = false;
 
   // Selected offer information
    // Selected offer information
@@ -74,53 +75,65 @@ class _MPesaPurchaseScreenWidgetState
     return valid;
   }
 
-  void _continueToPayment() {
+  Future<void> _continueToPayment() async {
     FocusScope.of(context).unfocus();
 
+    if (_isSubmitting) return;
     if (!_validatePhone()) return;
 
-    if (offerId.isEmpty || sellerId.isEmpty) {
+    if (offerId.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Offer information is missing. Please select the offer again.',
-          ),
+          content: Text('Offer information is missing. Please select again.'),
         ),
       );
       return;
     }
 
-    final phone = _normalizePhone(_phoneController.text.trim());
+    final localPhone = _normalizePhone(_phoneController.text.trim());
+    final darajaPhone = '254${localPhone.substring(1)}';
 
-    // Payment integration will be connected through Daraja API.
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+    setState(() => _isSubmitting = true);
+
+    try {
+      final response = await http.post(
+        Uri.parse('https://bingwa-market.onrender.com/api/mpesa/stkpush'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'offerId': offerId,
+          'phone': darajaPhone,
+        }),
+      ).timeout(const Duration(seconds: 45));
+
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode == 200 && data['success'] == true) {
+        if (!mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(data['message'] ?? 'M-PESA request sent.'),
+            backgroundColor: Colors.green,
           ),
-          title: const Text('Purchase details confirmed'),
-          content: Text(
-            'Offer: $offerTitle\n'
-            'Amount: KSh $formattedPrice\n'
-            'M-Pesa number: $phone\n\n'
-            'Your details are valid. M-Pesa payment processing '
-            'will be activated after Daraja API integration.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-              },
-              child: const Text('OK'),
-            ),
-          ],
         );
-      },
-    );
-  }
+      } else {
+        throw Exception(data['message'] ?? 'Unable to initiate payment.');
+      }
+    } catch (error) {
+      if (!mounted) return;
 
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Payment request error: $error'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
   @override
   void dispose() {
     _phoneController.dispose();
@@ -148,7 +161,7 @@ class _MPesaPurchaseScreenWidgetState
                 children: [
                   IconButton(
                     onPressed: () {
-                      context.goNamed(OfferDetailsWidget.routeName);
+                      context.pop();
                     },
                     icon: const Icon(Icons.arrow_back_rounded),
                   ),
@@ -487,7 +500,7 @@ class _MPesaPurchaseScreenWidgetState
                     SizedBox(
                       height: 54,
                       child: ElevatedButton.icon(
-                        onPressed: _continueToPayment,
+                        onPressed: _isSubmitting ? null : _continueToPayment,
                         icon: const Icon(
                           Icons.arrow_forward_rounded,
                         ),
@@ -510,7 +523,7 @@ class _MPesaPurchaseScreenWidgetState
 
                     OutlinedButton(
                       onPressed: () {
-                        context.goNamed(BrowseOffersWidget.routeName);
+                        context.pop();
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 15),
@@ -582,3 +595,6 @@ class _MPesaPurchaseScreenWidgetState
     );
   }
 }
+
+
+

@@ -1,4 +1,4 @@
-import '/components/saved_offer_row/saved_offer_row_widget.dart';
+﻿import '/components/saved_offer_row/saved_offer_row_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -82,7 +82,7 @@ class _SavedOffersWidgetState extends State<SavedOffersWidget> {
                               size: 24.0,
                             ),
                             onPressed: () async {
-                              context.goNamed(BrowseOffersWidget.routeName);
+                              context.pop();
                             },
                           ),
                           Expanded(
@@ -316,3 +316,4 @@ class _SavedOffersWidgetState extends State<SavedOffersWidget> {
     );
   }
 }
+
