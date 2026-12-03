@@ -1,12 +1,7 @@
-import '/components/button/button_widget.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
+﻿import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
-import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'offer_row_model.dart';
 export 'offer_row_model.dart';
 
@@ -158,7 +153,7 @@ class _OfferRowWidgetState extends State<OfferRowWidget> {
                                   ),
                             ),
                             Text(
-                              '•',
+                              'â€¢',
                               style: FlutterFlowTheme.of(context)
                                   .bodySmall
                                   .override(
@@ -241,28 +236,10 @@ class _OfferRowWidgetState extends State<OfferRowWidget> {
                                   lineHeight: 1.4,
                                 ),
                       ),
-                      InkWell(
-                        splashColor: Colors.transparent,
-                        focusColor: Colors.transparent,
-                        hoverColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () async {
-                          context.goNamed(MPesaPurchaseScreenWidget.routeName);
-                        },
-                        child: wrapWithModel(
-                          model: _model.buttonModel,
-                          updateCallback: () => safeSetState(() {}),
-                          child: ButtonWidget(
-                            iconPresent: false,
-                            iconEndPresent: false,
-                            content: 'Buy',
-                            variant: 'primary',
-                            size: 'small',
-                            fullWidth: false,
-                            loading: false,
-                            disabled: false,
-                          ),
-                        ),
+                      Icon(
+                        Icons.shopping_bag_outlined,
+                        color: FlutterFlowTheme.of(context).primary,
+                        size: 22.0,
                       ),
                     ].divide(SizedBox(height: 4.0)),
                   ),
@@ -282,3 +259,5 @@ class _OfferRowWidgetState extends State<OfferRowWidget> {
     );
   }
 }
+
+
